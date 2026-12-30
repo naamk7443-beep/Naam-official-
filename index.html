@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saddam App</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080510;color:white;font-family:Arial}
+header{background:#160b25;padding:20px;text-align:center;color:#d58aff;font-size:25px;font-weight:bold}
+nav{display:flex;justify-content:space-around;background:#211333;padding:15px;position:sticky;top:0}
+nav a{color:white;text-decoration:none}
+.container{padding:15px;max-width:600px;margin:auto}
+.card,.post{background:#190f27;padding:16px;border-radius:15px;margin:15px 0;border:1px solid #673399}
+input,textarea{width:100%;padding:13px;margin:8px 0;border-radius:9px;border:1px solid #9b50d4;background:#100a19;color:white}
+button{background:#a940ed;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold}
+.post img{width:100%;border-radius:10px;margin-top:10px}
+.small{color:#c9a6e8}
+</style>
+</head>
+<body>
+<header>SADDAM APP 💜</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#create">Post</a>
+<a href="#profile">Profile</a>
+</nav>
+<div class="container">
+<section class="card" id="home">
+<h2>Welcome to Saddam App</h2>
+<p class="small">Your space. Your style. Your people.</p>
+<input id="name" placeholder="Enter your name">
+<button onclick="welcome()">Continue</button>
+<p id="hello"></p>
+</section>
+
+<section class="card" id="create">
+<h2>Create Post</h2>
+<textarea id="caption" placeholder="What's on your mind?"></textarea>
+<input type="file" id="photo" accept="image/*">
+<button onclick="share()">Share Post</button>
+</section>
+
+<section class="card" id="profile">
+<h2>My Profile 👤</h2>
+<p>Welcome to your digital world.</p>
+</section>
+
+<h2>Recent Posts</h2>
+<div id="posts">
+<div class="post">
+<h3>Saddam App 💜</h3>
+<p>Welcome! Share your first post here.</p>
+<button onclick="like(this)">💜 Like <span>0</span></button>
+</div>
+</div>
+</div>
+
+<script>
+function welcome(){
+let n=document.getElementById('name').value;
+document.getElementById('hello').innerText=n?'Welcome '+n+'!':'Please enter your name';
+}
+function like(btn){
+let s=btn.querySelector('span');
+s.innerText=Number(s.innerText)+1;
+}
+function share(){
+let c=document.getElementById('caption').value;
+let f=document.getElementById('photo').files[0];
+if(!c&&!f){alert('Write something or choose a photo');return;}
+let p=document.createElement('div');
+p.className='post';
+let h=document.createElement('h3');
+h.innerText='New Post 💜';
+p.appendChild(h);
+if(c){
+let t=document.createElement('p');
+t.innerText=c;
+p.appendChild(t);
+}
+if(f){
+let img=document.createElement('img');
+img.src=URL.createObjectURL(f);
+p.appendChild(img);
+}
+let b=document.createElement('button');
+b.innerHTML='💜 Like <span>0</span>';
+b.onclick=function(){like(b)};
+p.appendChild(b);
+document.getElementById('posts').prepend(p);
+document.getElementById('caption').value='';
+document.getElementById('photo').value='';
+}
+</script>
+</body>
+</html>
