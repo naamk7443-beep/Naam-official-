@@ -71,6 +71,20 @@ let f=document.getElementById('photo').files[0];
 if(!c&&!f){alert('Write something or choose a photo');return;}
 let p=document.createElement('div');
 p.className='post';
+
+let input=document.createElement('input');
+input.placeholder='Write a comment...';
+p.appendChild(input);
+
+let commentBtn=document.createElement('button');
+commentBtn.innerText='💬 Comment';
+commentBtn.onclick=function(){
+addComment(commentBtn);
+};
+p.appendChild(commentBtn);
+
+let commentList=document.createElement('div');
+p.appendChild(commentList);
 let h=document.createElement('h3');
 h.innerText='New Post 💜';
 p.appendChild(h);
@@ -91,6 +105,19 @@ p.appendChild(b);
 document.getElementById('posts').prepend(p);
 document.getElementById('caption').value='';
 document.getElementById('photo').value='';
+}
+function addComment(button) {
+let input = button.previousElementSibling;
+let comment = input.value.trim();
+
+if (comment === "") return;
+
+let list = button.nextElementSibling;
+let item = document.createElement("p");
+item.textContent = "💬 " + comment;
+list.appendChild(item);
+
+input.value = "";
 }
 </script>
 </body>
